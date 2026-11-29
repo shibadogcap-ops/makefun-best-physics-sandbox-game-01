@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TOPPLEWORKS — Build, Break, Rebuild</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <h1 id="game-title">TOPPLEWORKS</h1>
+      <label id="challenge-picker-wrap">
+        <span class="sr-only">Challenge</span>
+        <select id="challenge-picker" aria-label="Challenge picker"></select>
+      </label>
+      <div id="score-panel" aria-live="polite">
+        <span id="score-value">0</span>
+        <span id="stars-value">&#9733;&#9733;&#9733;</span>
+      </div>
+      <div id="topbar-buttons">
+        <button id="mute-button" type="button" title="Mute (M)">Sound: On</button>
+        <button id="help-button" type="button" title="Help (?)">Help</button>
+      </div>
+    </header>
+
+    <div id="toolbar" role="toolbar" aria-label="Build tools"></div>
+
+    <main id="stage">
+      <canvas id="game" width="1280" height="720"></canvas>
+    </main>
+
+    <footer id="hint-line">
+      Drag parts into place &middot; drag bodies to throw them &middot; 1-9,0 pick tools &middot; ? for help
+    </footer>
+  </div>
+
+  <div id="help-overlay" class="overlay" hidden>
+    <div class="overlay-card" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <h2 id="help-title">How to Play</h2>
+      <section>
+        <h3>Controls</h3>
+        <ul>
+          <li><strong>Left click / drag</strong> &mdash; place the selected part, or grab and throw a body</li>
+          <li><strong>Weld tool</strong> &mdash; click two bodies to join them</li>
+          <li><strong>Rope / Spring</strong> &mdash; click two anchor points to connect them</li>
+          <li><strong>Delete</strong> &mdash; click a body or joint to remove it</li>
+          <li><strong>Wrecking ball</strong> &mdash; drag back and release to launch</li>
+          <li><strong>Quake</strong> &mdash; trigger a screen shake</li>
+          <li><strong>Keys</strong> &mdash; 1-9, 0, -, = select tools &middot; Space pauses &middot; M mutes &middot; ? help</li>
+        </ul>
+      </section>
+      <section>
+        <h3>Challenges</h3>
+        <ul id="help-challenges"></ul>
+      </section>
+      <button id="help-close" type="button">Close</button>
+    </div>
+  </div>
+
+  <div id="title-overlay" class="overlay">
+    <div class="overlay-card title-card" role="dialog" aria-modal="true" aria-labelledby="title-heading">
+      <h1 id="title-heading">TOPPLEWORKS</h1>
+      <p class="tagline">Build it. Break it. Build it better.</p>
+      <div class="title-buttons">
+        <button id="play-button" type="button" class="primary">Play</button>
+      </div>
+      <div id="title-challenges" class="challenge-grid"></div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
