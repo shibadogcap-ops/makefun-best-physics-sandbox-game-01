@@ -658,7 +658,9 @@ function boot() {
     gameState.shotLabel = info.label || shot;
     gameState.shotHint = info.hint || '';
     toolbelt.challengeState = gameState.challenge;
-    hideOverlays();
+    // The title shot keeps the title card visible over the running scene;
+    // every other shot hides all overlays for a clean screenshot.
+    if (shot !== 'title') hideOverlays();
     pickerEl.value = gameState.challenge ? gameState.challenge.id : '';
     // Pre-roll so the first painted frame is already mid-motion.
     for (let i = 0; i < SHOT_PREROLL_TICKS; i++) {

@@ -17,16 +17,23 @@ body {
     radial-gradient(circle at 85% 90%, rgba(190, 160, 110, 0.18), transparent 50%);
   color: #3a2f24;
   font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 #app {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
   max-width: 1340px;
   margin: 0 auto;
-  padding: 14px 18px 22px;
+  padding: 6px 10px 8px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
 }
 
 /* ---------- Header ---------- */
@@ -34,25 +41,25 @@ body {
 #topbar {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
   flex-wrap: wrap;
   background: #fff8ea;
   border: 1px solid #d9c9a8;
-  border-radius: 12px;
-  padding: 8px 16px;
+  border-radius: 10px;
+  padding: 4px 12px;
   box-shadow: 0 2px 6px rgba(80, 60, 30, 0.12);
 }
 
 #game-title {
-  font-size: 22px;
-  letter-spacing: 2px;
+  font-size: 16px;
+  letter-spacing: 1.5px;
   margin: 0;
   color: #6b4a26;
 }
 
 #challenge-picker-wrap select {
-  font-size: 14px;
-  padding: 6px 10px;
+  font-size: 13px;
+  padding: 4px 8px;
   border-radius: 8px;
   border: 1px solid #c9b48c;
   background: #fffdf6;
@@ -64,32 +71,32 @@ body {
   margin-left: auto;
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  font-size: 15px;
+  gap: 8px;
+  font-size: 13px;
 }
 
 #score-value {
   font-weight: 700;
-  font-size: 18px;
+  font-size: 15px;
   color: #8a5a1e;
-  min-width: 48px;
+  min-width: 36px;
   text-align: right;
 }
 
 #stars-value {
   color: #e8a33d;
-  letter-spacing: 2px;
-  font-size: 17px;
+  letter-spacing: 1px;
+  font-size: 14px;
 }
 
 #topbar-buttons {
   display: flex;
-  gap: 8px;
+  gap: 6px;
 }
 
 #topbar-buttons button {
-  font-size: 13px;
-  padding: 6px 12px;
+  font-size: 12px;
+  padding: 4px 10px;
   border-radius: 8px;
   border: 1px solid #c9b48c;
   background: #fffdf6;
@@ -105,11 +112,11 @@ body {
 
 #toolbar {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
   background: #2b241d;
-  border-radius: 12px;
-  padding: 10px;
+  border-radius: 10px;
+  padding: 6px;
   box-shadow: 0 3px 8px rgba(40, 28, 14, 0.35);
 }
 
@@ -118,14 +125,14 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  min-width: 74px;
-  padding: 8px 10px 7px;
+  gap: 2px;
+  min-width: 64px;
+  padding: 5px 8px 4px;
   border: 2px solid transparent;
-  border-radius: 10px;
+  border-radius: 8px;
   background: #3d342a;
   color: #e8dcc4;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   cursor: pointer;
   transition: background 0.12s ease, border-color 0.12s ease, transform 0.05s ease;
@@ -146,7 +153,7 @@ body {
 }
 
 .tool-icon {
-  font-size: 20px;
+  font-size: 16px;
   line-height: 1;
 }
 
@@ -159,30 +166,26 @@ body {
 /* ---------- Stage / canvas ---------- */
 
 #stage {
+  flex: 1;
+  min-height: 0;
   display: flex;
+  align-items: center;
   justify-content: center;
+  overflow: hidden;
 }
 
 #game {
-  width: 100%;
-  max-width: 1280px;
+  width: auto;
   height: auto;
+  max-width: 100%;
+  max-height: 100%;
   aspect-ratio: 16 / 9;
   background: #6fb7d9;
-  border-radius: 14px;
+  border-radius: 10px;
   box-shadow:
     0 10px 30px rgba(60, 42, 18, 0.35),
     0 2px 6px rgba(60, 42, 18, 0.25);
   display: block;
-}
-
-/* ---------- Footer hint ---------- */
-
-#hint-line {
-  text-align: center;
-  font-size: 13px;
-  color: #7a6a52;
-  padding: 2px 0 6px;
 }
 
 /* ---------- Overlays ---------- */
