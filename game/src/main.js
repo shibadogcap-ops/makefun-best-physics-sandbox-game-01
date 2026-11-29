@@ -344,7 +344,9 @@ function boot() {
         if (now - lastHit > IMPACT_COOLDOWN) {
           impactCooldown.set(b, now);
           sounds.thud(Math.min(1, (drop - IMPACT_DROP) / 500));
-          if (drop > IMPACT_DROP * 2.4) {
+          // Rings are reserved for genuinely hard hits — settling rubble
+          // and tiny taps only get a thud, never an expanding ring.
+          if (drop > IMPACT_DROP * 3.5 && prev > IMPACT_MIN_PREV * 2) {
             particles.spawnDust(b.pos.x, b.pos.y, 6);
             particles.spawnRing(b.pos.x, b.pos.y);
           }
@@ -503,8 +505,13 @@ function boot() {
       ctx.moveTo(cs.goalX, 0);
       ctx.lineTo(cs.goalX, WORLD.height);
       ctx.stroke();
+      // Dark pill behind the label so it reads against sky and clouds.
+      const goalText = 'GOAL';
+      const goalX = cs.goalX + 8;
+      const goalW = ctx.measureText(goalText).width + 18;
+      drawPanel(goalX - 5, 8, goalW, 24);
       ctx.fillStyle = 'rgba(120, 230, 150, 0.95)';
-      ctx.fillText('GOAL', cs.goalX + 8, 24);
+      ctx.fillText(goalText, goalX + 4, 25);
     }
     ctx.restore();
   }

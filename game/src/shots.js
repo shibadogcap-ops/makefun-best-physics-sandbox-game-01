@@ -155,34 +155,72 @@ function shotBridge(world) {
 
 function shotTower(world) {
   const state = setupChallenge(world, 'tower');
-  const cx = 640;
 
-  // Nine crates stacked well above the marker line (top edge y~176 < 220),
-  // every interface pinned with two welds so the tower stands rigid.
-  const crates = [];
-  for (let i = 0; i < 9; i++) {
-    crates.push(spawnPart(world, 'crate', cx, GROUND_TOP - 28 - i * 56));
-  }
-  for (let i = 0; i < crates.length - 1; i++) {
-    const a = crates[i];
-    const b = crates[i + 1];
-    if (!a || !b) continue;
-    const yMid = (a.pos.y + b.pos.y) / 2;
-    world.weld(a, b, { x: cx - 20, y: yMid });
-    world.weld(a, b, { x: cx + 20, y: yMid });
+  // Two crate columns side by side (centres 570 / 710, an 82px slot between
+  // them), nine courses high: top edge y=156, well above the marker (220).
+  // The wide footprint is what keeps the rigid welded truss from toppling —
+  // a narrow column pair slowly rotates and face-plants after ~3s. Every
+  // crate interface gets two welds, the columns are tied per course, and
+  // vertical brace planks in the slot cross-brace the pair. Nothing spawns
+  // overlapping — embedded parts were what popped the old column apart.
+  const XL = 570;
+  const XR = 710;
+  const LEVELS = 9;
+  const cratesL = [];
+  const cratesR = [];
+  for (let i = 0; i < LEVELS; i++) {
+    const y = GROUND_TOP - 28 - i * 56;
+    cratesL.push(spawnPart(world, 'crate', XL, y));
+    cratesR.push(spawnPart(world, 'crate', XR, y));
   }
 
-  // Two plank arms welded through the column at crate levels.
-  const armLevels = [
-    [464, crates[3]],
-    [352, crates[5]],
-  ];
-  for (const [cy, host] of armLevels) {
-    const arm = spawnPart(world, 'plank', cx, cy, cy === 352 ? 0.1 : 0);
-    if (arm && host) {
-      world.weld(arm, host, { x: cx - 30, y: cy });
-      world.weld(arm, host, { x: cx + 30, y: cy });
+  // Vertical welds inside each column (two per interface, on the seam).
+  for (const col of [cratesL, cratesR]) {
+    const cx = col === cratesL ? XL : XR;
+    for (let i = 0; i < LEVELS - 1; i++) {
+      const a = col[i];
+      const b = col[i + 1];
+      if (!a || !b) continue;
+      const ySeam = (a.pos.y + b.pos.y) / 2;
+      world.weld(a, b, { x: cx - 20, y: ySeam });
+      world.weld(a, b, { x: cx + 20, y: ySeam });
     }
+  }
+
+  // Cross-course welds pinning the two columns together at mid-span.
+  for (let i = 0; i < LEVELS; i++) {
+    const a = cratesL[i];
+    const b = cratesR[i];
+    if (a && b) world.weld(a, b, { x: 640, y: a.pos.y });
+  }
+
+  // Three vertical brace planks standing in the slot, welded to the facing
+  // crate edges of both columns — the "cross-bracing" of the truss.
+  const braceLevels = [
+    { crate: 2, y: 496 },
+    { crate: 5, y: 372 },
+    { crate: 7, y: 248 },
+  ];
+  for (const { crate, y } of braceLevels) {
+    const brace = spawnPart(world, 'plank', 640, y, Math.PI / 2);
+    const left = cratesL[crate];
+    const right = cratesR[crate];
+    if (brace && left) world.weld(brace, left, { x: 598, y });
+    if (brace && right) world.weld(brace, right, { x: 682, y });
+  }
+
+  // Plank cap resting on both column tops (top crate edge y=156 -> cap
+  // centre y=149), welded down at four points.
+  const cap = spawnPart(world, 'plank', 640, 149);
+  const topL = cratesL[LEVELS - 1];
+  const topR = cratesR[LEVELS - 1];
+  if (cap && topL) {
+    world.weld(cap, topL, { x: 582, y: 156 });
+    world.weld(cap, topL, { x: 596, y: 156 });
+  }
+  if (cap && topR) {
+    world.weld(cap, topR, { x: 684, y: 156 });
+    world.weld(cap, topR, { x: 698, y: 156 });
   }
 
   if (state) {
