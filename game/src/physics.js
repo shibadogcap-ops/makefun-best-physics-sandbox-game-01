@@ -743,20 +743,29 @@ export class World {
       const pb = jointAnchor(jt, b, jt.localB);
       const dx = pb.x - pa.x;
       const dy = pb.y - pa.y;
+      const dist = Math.hypot(dx, dy);
       const ma = a.isStatic || a.sleeping ? 0 : a.invMass;
       const mb = b.isStatic || b.sleeping ? 0 : b.invMass;
-      const m = ma + mb;
-      if (m <= 0) return;
-      const corrX = (dx * ma) / m;
-      const corrY = (dy * ma) / m;
-      if (!a.isStatic && !a.sleeping) {
-        a.pos.x -= corrX;
-        a.pos.y -= corrY;
-      }
-      if (!b.isStatic && !b.sleeping) {
-        b.pos.x += (dx * mb) / m;
-        b.pos.y += (dy * mb) / m;
-      }
+      if (ma + mb <= 0 || dist < 1e-9) return;
+      // Route through the contact position solver so angular error is
+      // corrected too (plain translation lets welded structures fold).
+      const nx = -dx / dist;
+      const ny = -dy / dist;
+      const px = (pa.x + pb.x) / 2;
+      const py = (pa.y + pb.y) / 2;
+      this._correctContactPosition({
+        a,
+        b,
+        px,
+        py,
+        nx,
+        ny,
+        pen: dist,
+        rAx: px - a.pos.x,
+        rAy: py - a.pos.y,
+        rBx: px - b.pos.x,
+        rBy: py - b.pos.y,
+      });
     } else if (jt.type === 'rope') {
       const pa = jointAnchor(jt, a, jt.localA);
       const pb = jointAnchor(jt, b, jt.localB);
